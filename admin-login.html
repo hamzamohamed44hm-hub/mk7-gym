@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MK7 GYM | دخول الأدمن</title>
+
+  <!-- خطوط Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/css/mk7-login.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" role="region" aria-label="تسجيل دخول الأدمن">
+      <header class="card__header">
+        <div class="logoBox" aria-hidden="true">MK7</div>
+        <div class="brand">
+          <h1>لوحة تحكم <span>الأدمن</span></h1>
+          <p class="tagline">هذه الصفحة مخصصة لصاحب الجيم فقط</p>
+        </div>
+      </header>
+
+      <div class="heroText">
+        <h2>مرحبًا 👋</h2>
+        <p>ادخل بيانات الأدمن للوصول إلى لوحة التحكم.</p>
+      </div>
+
+      <form id="adminLoginForm" class="form" autocomplete="off">
+        <label class="field">
+          <span class="field__label">اسم المستخدم</span>
+          <div class="field__control">
+            <input id="username" name="username" placeholder="مثال: admin" required />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">كلمة المرور</span>
+          <div class="field__control">
+            <input id="password" name="password" type="password" placeholder="••••••••" required />
+            <button type="button" class="eye" id="togglePass" aria-label="إظهار/إخفاء">
+              👁️
+            </button>
+          </div>
+        </label>
+
+        <div id="msg" class="msg" role="alert" aria-live="polite"></div>
+
+        <button class="btn" type="submit" id="btnLogin">
+          دخول لوحة التحكم
+          <span class="btn__glow" aria-hidden="true"></span>
+        </button>
+
+        <p class="hint">⚠️ متشاركش بيانات الأدمن مع أي حد.</p>
+      </form>
+    </section>
+
+    <footer class="footer">© MK7 GYM • Admin Panel</footer>
+  </main>
+
+  <!-- JS -->
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+/* ===================================================
+   MK7 ENTERTAINMENT EXPERIENCE – DELIVERY SAFE
+   =================================================== */
+
+:root{
+  --red:#e50914;
+  --dark:#000;
+  --glass:rgba(0,0,0,.55);
+  --border:rgba(255,255,255,.08);
+}
+
+/* =========================
+   SECTION BASE
+   ========================= */
+
+.mk7-parallax-section{
+  position:relative;
+  min-height:100vh;
+  width:100%;
+  overflow:hidden;
+  background:#000;
+  display:flex;
+  align-items:center;
+}
+
+/* =========================
+   VIDEO BACKGROUND
+   ========================= */
+
+.mk7-bg-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.35;
+  z-index:0;
+}
+
+/* =========================
+   PARALLAX BACKGROUND
+   ========================= */
+
+.parallax-bg{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at top, rgba(229,9,20,.35), transparent 60%),
+    linear-gradient(to bottom, rgba(0,0,0,.85), #000);
+  z-index:1;
+}
+
+/* =========================
+   DEPTH LAYERS (STATIC SAFE)
+   ========================= */
+
+.parallax-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  opacity:.15;
+}
+
+.layer-back{
+  background:url("assets/layer-back.png") center/contain no-repeat;
+}
+.layer-mid{
+  background:url("assets/layer-mid.png") center/contain no-repeat;
+}
+.layer-front{
+  background:url("assets/layer-front.png") center/contain no-repeat;
+}
+
+/* =========================
+   CONTENT GLASS
+   ========================= */
+
+.mk7-parallax-content{
+  position:relative;
+  z-index:5;
+  max-width:1200px;
+  margin:auto;
+  padding:80px 50px;
+  background:var(--glass);
+  backdrop-filter:blur(10px);
+  border-radius:35px;
+  border:1px solid var(--border);
+  animation:fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(60px);}
+  to{opacity:1; transform:none;}
+}
+
+/* =========================
+   HEAD
+   ========================= */
+
+.mk7-ent-head{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.mk7-ent-head h2{
+  font-size:52px;
+  letter-spacing:6px;
+  color:var(--red);
+  text-shadow:0 0 40px rgba(229,9,20,.8);
+}
+
+.mk7-ent-head p{
+  margin-top:14px;
+  font-size:17px;
+  color:#ccc;
+}
+
+/* =========================
+   CARDS GRID
+   ========================= */
+
+.mk7-ent-grid{
+  display:flex;
+  justify-content:center;
+  gap:35px;
+  flex-wrap:wrap;
+}
+
+/* =========================
+   CARD
+   ========================= */
+
+.mk7-ent-card{
+  width:300px;
+  background:#0d0d0d;
+  border-radius:25px;
+  overflow:hidden;
+  border:1px solid #1a1a1a;
+  transition:.5s ease;
+  animation:cardIn .9s ease forwards;
+}
+
+@keyframes cardIn{
+  from{opacity:0; transform:scale(.9) translateY(40px);}
+  to{opacity:1; transform:none;}
+}
+
+.mk7-ent-card img{
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  transition:.5s;
+  filter:grayscale(40%);
+}
+
+.mk7-ent-content{
+  padding:26px;
+}
+
+.mk7-ent-content h3{
+  color:var(--red);
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+.mk7-ent-content p{
+  color:#aaa;
+  font-size:15px;
+  line-height:1.8;
+}
+
+/* Hover Effect */
+.mk7-ent-card:hover{
+  transform:translateY(-18px);
+  box-shadow:0 35px 90px rgba(229,9,20,.45);
+}
+
+.mk7-ent-card:hover img{
+  filter:grayscale(0);
+  transform:scale(1.1);
+}
+
+/* =========================
+   ACTION BUTTON
+   ========================= */
+
+.mk7-ent-action{
+  text-align:center;
+  margin-top:80px;
+}
+
+.mk7-btn{
+  display:inline-block;
+  padding:18px 60px;
+  border-radius:60px;
+  background:linear-gradient(90deg,#e50914,#ff3b3b);
+  color:#fff;
+  font-weight:bold;
+  letter-spacing:3px;
+  text-decoration:none;
+  box-shadow:0 0 50px rgba(229,9,20,.7);
+  transition:.4s;
+}
+
+.mk7-btn:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 100px rgba(229,9,20,1);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media(max-width:900px){
+  .mk7-parallax-content{
+    padding:60px 25px;
+  }
+  .mk7-ent-head h2{
+    font-size:38px;
+  }
+}

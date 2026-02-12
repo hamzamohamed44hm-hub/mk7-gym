@@ -1,0 +1,355 @@
+img {
+  max-width: 100%;
+  height: auto;
+}
+* {
+  box-sizing: border-box;
+}
+
+/* ================= FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap');
+
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    direction: ltr;
+    text-align: right;
+}
+
+
+/* ================= HERO ================= */
+.trainers-hero {
+    height: 80vh;
+    background: linear-gradient(
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.85)
+    ), url("../assets/images/trainers-bg.jpg") center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 72px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    color: #ccc;
+}
+
+/* ================= OWNER / HEAD COACH ================= */
+
+.head-coach {
+    padding: 140px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: linear-gradient(135deg, #000 0%, #0e0e0e 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* خط فخم خفيف في الخلفية */
+.head-coach::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(229, 9, 20, 0.15), transparent 60%);
+    pointer-events: none;
+}
+
+/* ===== IMAGE ===== */
+.coach-image {
+    position: relative;
+}
+
+.coach-image::after {
+    content: "";
+    position: absolute;
+    inset: -15px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(229,9,20,0.6), transparent 70%);
+    z-index: -1;
+}
+
+.coach-image img {
+    width: 100%;
+    border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 
+        0 30px 80px rgba(0,0,0,0.8),
+        0 0 0 1px rgba(255,255,255,0.05);
+    transition: transform 0.5s ease;
+}
+
+.coach-image img:hover {
+    transform: scale(1.03);
+}
+
+/* ===== TEXT ===== */
+.coach-info {
+    position: relative;
+}
+
+.coach-info h2 {
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, #bfbfbf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.coach-info span {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #e50914;
+    font-weight: 800;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.coach-info span::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: #e50914;
+    margin-top: 8px;
+}
+
+/* ===== PARAGRAPHS ===== */
+.coach-info p {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 18px;
+    max-width: 600px;
+}
+
+.coach-info p strong {
+    color: #fff;
+    font-weight: 800;
+}
+
+/* ===== LIST ===== */
+.coach-info ul {
+    list-style: none;
+    margin-top: 30px;
+    padding: 0;
+}
+
+.coach-info ul li {
+    margin-bottom: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    position: relative;
+    padding-right: 28px;
+}
+
+.coach-info ul li::before {
+    content: "✓";
+    position: absolute;
+    right: 0;
+    color: #e50914;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 992px) {
+    .head-coach {
+        grid-template-columns: 1fr;
+        padding: 100px 8%;
+        text-align: center;
+    }
+
+    .coach-info h2 {
+        font-size: 42px;
+    }
+
+    .coach-info span::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .coach-info p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .coach-info ul li {
+        padding-right: 0;
+    }
+
+    .coach-info ul li::before {
+        right: auto;
+        left: -25px;
+    }
+}
+/* ================= TEAM ================= */
+.trainers-team {
+    padding: 120px 10%;
+}
+
+.trainers-team h2 {
+    text-align: center;
+    font-size: 56px;
+    font-weight: 900;
+    margin-bottom: 80px;
+}
+
+.trainers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 40px;
+}
+
+/* ================= CARD ================= */
+.trainer-card {
+    background: #141414;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.trainer-card:hover {
+    transform: translateY(-10px);
+}
+
+.trainer-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.trainer-card h3 {
+    font-size: 22px;
+    font-weight: 800;
+    padding: 20px 20px 5px;
+}
+
+.trainer-card p {
+    color: #bbb;
+    padding: 0 20px 25px;
+    font-size: 14px;
+}
+
+/* ================= SERVICES ================= */
+.trainer-services {
+    padding: 120px 10%;
+    background: #111;
+}
+
+.trainer-services h2 {
+    text-align: center;
+    font-size: 52px;
+    font-weight: 900;
+    margin-bottom: 70px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+}
+
+.service-box {
+    background: #1a1a1a;
+    padding: 40px 25px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.service-box h3 {
+    color: #e50914;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.service-box p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ================= CTA (SALES KILLER) ================= */
+.contact-cta {
+    padding: 160px 20px;
+    background: radial-gradient(circle at center, rgba(225,6,0,0.15), #000 65%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('../assets/noise.png');
+    opacity: 0.05;
+}
+
+.contact-cta h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px var(--red-glow);
+}
+
+.contact-cta p {
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 20px 65px;
+    border-radius: 60px;
+    background: linear-gradient(135deg, #ff1a1a, #b30000);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.5s ease;
+    box-shadow: 
+        0 0 40px var(--red-glow),
+        inset 0 0 10px rgba(255,255,255,0.2);
+}
+
+.cta-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 
+        0 0 70px var(--red-glow),
+        0 0 120px rgba(225,6,0,0.8);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 400px){
+    .head-coach {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 20px;
+    }
+}

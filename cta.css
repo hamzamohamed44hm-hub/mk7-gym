@@ -1,0 +1,49 @@
+/* ================= CTA (SALES KILLER) ================= */
+.contact-cta {
+    padding: 160px 20px;
+    background: radial-gradient(circle at center, rgba(225,6,0,0.15), #000 65%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('/assets/man9.jpeg');
+    opacity: 0.05;
+}
+
+.contact-cta h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px var(--red-glow);
+}
+
+.contact-cta p {
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 20px 65px;
+    border-radius: 60px;
+    background: linear-gradient(135deg, #ff1a1a, #b30000);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.5s ease;
+    box-shadow: 
+        0 0 40px var(--red-glow),
+        inset 0 0 10px rgba(255,255,255,0.2);
+}
+
+.cta-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 
+        0 0 70px var(--red-glow),
+        0 0 120px rgba(225,6,0,0.8);
+}

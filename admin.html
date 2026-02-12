@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>MK7 Gym — Admin Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Main Admin CSS -->
+  <link rel="stylesheet" href="/css/admin.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="admin-header">
+  <div class="logo">
+    <strong>MK7</strong> GYM
+    <span>Admin Panel</span>
+  </div>
+
+  <div class="header-actions">
+    <button id="btnRefresh" class="btn ghost">تحديث</button>
+    <button id="btnLogout" class="btn danger">تسجيل خروج</button>
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="admin-main">
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="dashboard">
+    <div class="kpi">
+      <span>إجمالي المشتركين</span>
+      <strong id="kpiTotal">0</strong>
+    </div>
+
+    <div class="kpi">
+      <span>تسجيلات اليوم</span>
+      <strong id="kpiToday">0</strong>
+    </div>
+
+    <div class="kpi">
+      <span>آخر تسجيل</span>
+      <strong id="kpiLast">—</strong>
+    </div>
+  </section>
+
+  <!-- ================= USERS ================= -->
+  <section class="card">
+    <div class="card-head">
+      <h2>المشتركين</h2>
+
+      <div class="controls">
+        <input id="q" type="search" placeholder="بحث بالاسم أو الهاتف…" />
+        <select id="sort">
+          <option value="new">الأحدث</option>
+          <option value="old">الأقدم</option>
+          <option value="name">الاسم</option>
+        </select>
+        <button id="btnExport" class="btn">تصدير CSV</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>الهاتف</th>
+            <th>الإيميل</th>
+            <th>كود الجيم</th>
+            <th>تاريخ التسجيل</th>
+            <th>نسخ</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <span id="countInfo"></span>
+      <div>
+        <button id="prev" class="btn ghost">السابق</button>
+        <span id="pageNum">1</span>
+        <button id="next" class="btn ghost">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PAYMENTS ================= -->
+  <section class="card">
+    <div class="card-head">
+      <h2>المدفوعات</h2>
+
+      <div class="controls">
+        <input id="paymentsSearch" type="search" placeholder="بحث في المدفوعات…" />
+        <select id="paymentsSort">
+          <option value="new">الأحدث</option>
+          <option value="pending">قيد المراجعة</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>الهاتف</th>
+            <th>الخطة</th>
+            <th>المبلغ</th>
+            <th>طريقة الدفع</th>
+            <th>الحالة</th>
+            <th>التاريخ</th>
+            <th>الإيصال</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="paymentsTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+<!-- ================= FREE TRIAL REQUESTS ================= -->
+<section class="admin-trials">
+  <h2>Free Trial Requests</h2>
+
+  <table border="1" width="100%" id="trialTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>First Time?</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- البيانات هتتحط هنا -->
+    </tbody>
+  </table>
+</section>
+
+<script>
+async function loadFreeTrials() {
+  try {
+    const res = await fetch('/api/admin/free-trials', {
+      method: 'GET',
+      credentials: 'include' // علشان يرسل الكوكي بتاع التوكن
+    });
+
+    const data = await res.json();
+    const tbody = document.querySelector("#trialTable tbody");
+    tbody.innerHTML = ''; // يمسح أي بيانات قديمة
+
+    if (!data.trials || data.trials.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6">لا توجد طلبات اليوم المجاني</td></tr>';
+      return;
+    }
+
+    data.trials.forEach(trial => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${trial.user?.name || ''}</td>
+        <td>${trial.phone}</td>
+        <td>${trial.isFirstTime ? 'Yes' : 'No'}</td>
+        <td>${new Date(trial.selectedDate).toLocaleDateString()}</td>
+        <td>${trial.status}</td>
+        <td>
+          <button onclick="updateTrialStatus('${trial._id}', 'approved')">Approve</button>
+          <button onclick="updateTrialStatus('${trial._id}', 'rejected')">Reject</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+  } catch (err) {
+    console.error('Error loading free trials:', err);
+  }
+}
+
+async function updateTrialStatus(id, status) {
+  try {
+    const res = await fetch(`/api/admin/free-trials/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ status })
+    });
+
+    const data = await res.json();
+    if (data.ok) {
+      alert('تم التحديث!');
+      loadFreeTrials(); // يعيد تحميل الجدول بعد التحديث
+    } else {
+      alert('فشل التحديث');
+    }
+  } catch (err) {
+    console.error('Error updating trial status:', err);
+  }
+}
+
+// يشغل التحميل أول ما الصفحة تفتح
+loadFreeTrials();
+</script>
+<!-- ================= FOOTER ================= -->
+<footer class="admin-footer">
+  <span>© MK7 Gym System</span>
+</footer>
+
+<!-- ================= Receipt Modal ================= -->
+<div id="receiptModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); justify-content:center; align-items:center;">
+  <div style="position:relative; max-width:90%; max-height:90%;">
+    <button id="closeModal" style="position:absolute; top:-10px; right:-10px;">&times;</button>
+    <img id="receiptImg" src="" style="width:100%; height:auto;" />
+  </div>
+</div>
+
+<!-- ================= JS ================= -->
+<script src="/js/Admin.js"></script>
+<script src="/js/admin-bage.js"></script>
+</body>
+</html>

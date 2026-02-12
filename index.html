@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MK7 Gym | Official Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="/css/home.css" />
+  <link rel="stylesheet" href="/css/intro.css" />
+  <link rel="stylesheet" href="/css/wat.css" />
+  <link rel="stylesheet" href="/css/footer.css" />
+  <link rel="stylesheet" href="/css/cta.css" />
+  <link rel="stylesheet" href="/css/nav.css" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+
+<body>
+  <!-- ================= INTRO ================= -->
+  <div id="intro">
+    <div class="intro-content">
+      <img src="/assets/logo.png.png" alt="MK7 Logo" />
+      <h1>MK7 GYM</h1>
+      <p>BUILD YOUR POWER</p>
+      <div class="loader"></div>
+    </div>
+  </div>
+
+  <header class="navbar intro-hide">
+    <div class="logo">
+      <img src="/assets/logo.png.png" alt="MK7" />
+    </div>
+
+    <div class="menu-btn" id="menuBtn" aria-label="Menu" role="button" tabindex="0">
+      &#9776;
+    </div>
+
+    <a href="/account.html" class="mk7-account-btn" aria-label="Account">
+  <i class="fa-regular fa-user"></i>
+</a>
+
+    <div class="mk7-account-menu" id="accountMenu" aria-hidden="true">
+      <div class="mk7-account-top">
+        <div class="mk7-avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="mk7-meta">
+          <div class="name" id="navUserName">User</div>
+          <div class="phone" id="navUserPhone">—</div>
+        </div>
+      </div>
+
+      <a class="mk7-ac-link" href="/account.html"><i class="fa-solid fa-id-card"></i> حسابي</a>
+      <a class="mk7-ac-link" href="/plans.html"><i class="fa-solid fa-dumbbell"></i> الخطط</a>
+
+      <button class="mk7-ac-link danger" id="logoutBtn" type="button">
+        <i class="fa-solid fa-right-from-bracket"></i> تسجيل خروج
+      </button>
+    </div>
+
+    <nav>
+      <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-panel">
+          <a href="/about.html">About</a>
+          <a href="/plans.html">Plans</a>
+          <a href="/trainers.html">Trainers</a>
+          <a href="/contacts.html">Contacts</a>
+          <a href="/gallery.html">Gallery</a>
+          <a href="/account.html">Account</a>
+        </div>
+      </div>
+
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/plans.html">Plans</a></li>
+        <li><a href="/trainers.html">Trainers</a></li>
+        <li><a href="/gallery.html">Gallery</a></li>
+        <li><a href="/contacts.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="/assets/hero-video.mp4" type="video/mp4" />
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <h1>UNLEASH YOUR POWER</h1>
+      <p>Train Hard. Stay Strong. Become MK7.</p>
+      <a href="/contacts.html" class="btn">JOIN NOW</a>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about">
+    <div class="container">
+      <h2>ABOUT MK7 GYM</h2>
+      <p>
+        MK7 Gym is more than just a gym.
+        It’s a lifestyle built on discipline, power, and commitment.
+        Our facility is designed to give you the ultimate training experience.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= COUNTERS ================= -->
+  <section class="counters">
+    <div class="counter-box">
+      <h3 data-target="1200">0</h3>
+      <p>Members</p>
+    </div>
+    <div class="counter-box">
+      <h3 data-target="15">0</h3>
+      <p>Coaches</p>
+    </div>
+    <div class="counter-box">
+      <h3 data-target="6">0</h3>
+      <p>Years Experience</p>
+    </div>
+  </section>
+<!-- ================= FREE TRIAL ================= -->
+<section class="free-trial">
+  <h2>BOOK YOUR FREE TRIAL</h2>
+
+  <form id="freeTrialForm">
+
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="trialName" required />
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="trialPhone" required />
+    </div>
+
+    <div class="form-group">
+      <label>Is this your first time at MK7 Gym?</label>
+      <select id="isFirstTime" required>
+        <option value="">Select</option>
+        <option value="true">Yes - First Time</option>
+        <option value="false">No - I’ve been here before</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Select Your Free Trial Date</label>
+      <input type="date" id="trialDate" required />
+    </div>
+
+    <button type="submit" class="trial-btn">
+      Book Free Trial
+    </button>
+
+    <p id="trialMessage" style="margin-top:10px;"></p>
+
+  </form>
+</section>
+  <!-- ================= SECTIONS MEN / WOMEN ================= -->
+  <section class="areas">
+    <h2>TRAINING AREAS</h2>
+
+    <div class="area-cards">
+      <div class="area-card">
+        <img src="/assets/gym-bg.jpeg" alt="Men Area" loading="lazy" />
+        <div class="area-info">
+          <h3>MEN SECTION</h3>
+          <p>Heavy weights, power training, full bodybuilding setup.</p>
+        </div>
+      </div>
+
+      <div class="area-card">
+        <img src="/assets/women.jpeg" alt="Women Area" loading="lazy" />
+        <div class="area-info">
+          <h3>WOMEN SECTION</h3>
+          <p>Private, comfortable and fully equipped for women training.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLANS ================= -->
+  <section class="plans">
+    <h2>MEMBERSHIP PLANS</h2>
+
+    <div class="plan-cards">
+      <div class="plan-card">
+        <h3>MONTHLY</h3>
+        <span>1650</span>
+        <p>Unlimited access</p>
+        <a href="/contacts.html" class="btn">Join</a>
+      </div>
+
+      <div class="plan-card popular">
+        <h3>3 MONTHS</h3>
+        <span>3000</span>
+        <p>Best value</p>
+        <a href="/contacts.html" class="btn">Join</a>
+      </div>
+
+      <div class="plan-card">
+        <h3>YEARLY</h3>
+        <span>7000</span>
+        <p>Ultimate commitment</p>
+        <a href="/contacts.html" class="btn">Join</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section class="gallery">
+    <h2>GALLERY</h2>
+    <div class="gallery-grid">
+      <img src="/assets/man3.jpeg" alt="Gym photo 1" loading="lazy" />
+      <img src="/assets/man4.jpeg" alt="Gym photo 2" loading="lazy" />
+      <img src="/assets/man5.jpeg" alt="Gym photo 3" loading="lazy" />
+      <img src="/assets/man15.jpeg" alt="Gym photo 4" loading="lazy" />
+      <img src="/assets/man7.jpeg" alt="Gym photo 5" loading="lazy" />
+      <img src="/assets/man11.jpeg" alt="Gym photo 6" loading="lazy" />
+    </div>
+  </section>
+
+<section class="location">
+  <h2>OUR LOCATION</h2>
+  <div class="map">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3457.553934106591!2d30.94564462569725!3d29.934741474979013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145855432e5ff9d5%3A0x6eacd1a2fc7cf8c7!2sMk7%20gym!5e0!3m2!1sar!2seg!4v1770642769761!5m2!1sar!2seg" 
+      width="600" 
+      height="450" 
+      style="border:0;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+</section>
+
+  <!-- ================= CTA ================= -->
+  <section class="contact-cta">
+    <h2>جاهز تبدأ رحلتك مع أقوى جيم؟</h2>
+    <p>اختار خطتك – كلمنا دلوقتي – وخلي جسمك يحكي عنك</p>
+
+    <a
+      href="https://wa.me/201025111151"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="cta-btn"
+    >
+      كلمنا على واتساب
+    </a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <img src="/assets/logo.png.png" alt="mk7 Gym Logo" class="footer-logo" />
+        <p class="copyright">© 2024 mk7. All Rights Reserved.</p>
+      </div>
+
+      <div class="footer-center">
+        <div class="social-icons">
+          <a
+            href="https://www.facebook.com/share/16fyKhZeV6/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Facebook"
+          ><i class="fab fa-facebook-f"></i></a>
+
+          <a
+            href="https://www.instagram.com/mk7.gym/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+          ><i class="fab fa-instagram"></i></a>
+        </div>
+
+        <p class="footer-text">
+          We are dedicated to the pursuit of peak performance. Whether you are
+          looking for a fun workout, achieving some set goals or just maintaining
+          a healthy lifestyle, we’re in it together. You will never feel lost,
+          confused or bored.
+        </p>
+
+        <p class="footer-quote">“Your Wellbeing is what we do”</p>
+      </div>
+
+      <div class="footer-right">
+        <h4>Contact us:</h4>
+        <p>6 OF OCTOBER | 201025111151</p>
+        <p>Email : <span>info@MK7GYM.com</span></p>
+      </div>
+    </div>
+  </footer>
+  <a
+    href="https://wa.me/201025111151?text=مساء%20الخير%20—%20عايز%20اعرف%20العروض%20والاسعار%20المتاحه%20دلوقتي"
+    class="whatsapp-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp Chat"
+  >
+    <span>💬</span>
+  </a>
+
+  <script src="/js/intro.js"></script>
+  <script src="/js/animations.js"></script>
+  <script src="/js/home.js"></script>
+  <script src="/js/nav.js"></script>
+</body>
+</html>

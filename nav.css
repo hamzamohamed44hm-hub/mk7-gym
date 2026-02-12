@@ -1,0 +1,397 @@
+/* ================= MK7 NAV (FROM SCRATCH) ================= */
+
+/* عشان الـ overlay يقفل الاسكرول لما يفتح */
+body.mk7-lock {
+  overflow: hidden;
+}
+
+/* NAVBAR BASE */
+.navbar{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height: 82px;
+  padding: 0 34px;
+  display:flex;
+  align-items:center;
+  z-index:9999;
+
+  /* شفاف بالكامل (Desktop) */
+  background: transparent;
+}
+
+/* LOGO LEFT */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  z-index: 5;
+}
+
+.logo img{
+  height: 100px;              /* أكبر شوية */
+  width: auto;
+  transition: .25s ease;
+  filter: drop-shadow(0 10px 22px rgba(0,0,0,0.35));
+}
+.logo img:hover{
+  transform: scale(1.06);
+}
+
+.navbar nav{
+  flex: 1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* desktop links */
+.navbar nav ul{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap: 34px;
+}
+
+.navbar nav ul a{
+  color:#fff;
+  text-decoration:none;
+  font-size: 15px;
+  letter-spacing: 1px;
+  opacity: .88;
+  position:relative;
+  transition: .25s ease;
+  padding: 8px 2px;
+}
+
+/* underline animation + glow */
+.navbar nav ul a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0%;
+  height:2px;
+  background: #ff1a1a;
+  transition: .25s ease;
+  box-shadow: 0 0 18px rgba(255,26,26,0.45);
+}
+.navbar nav ul a{
+  overflow: hidden;
+}
+
+.navbar nav ul a:hover{
+  opacity: 1;
+  transform: translateY(-2px);
+  text-shadow: 0 10px 22px rgba(0,0,0,0.45);
+}
+
+
+.navbar nav ul a:hover::after{
+  width: 100%;
+}
+
+/* ACTIVE LINK (js/nav.js بيحطها) */
+.navbar nav ul a.active{
+  opacity: 1;
+}
+.navbar nav ul a.active::after{
+  width: 100%;
+}
+
+/* MENU BTN (mobile burger) - فوق اليمين */
+.menu-btn{
+  position:absolute;
+  top:50%;
+  right: 22px;
+  transform: translateY(-50%);
+  font-size: 28px;
+  color:#fff;
+  cursor:pointer;
+  display:none;  /* يظهر في الموبايل */
+  z-index: 6;
+  transition: .2s ease;
+}
+.menu-btn:hover{
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* ACCOUNT ICON (يمين قبل البيرجر) */
+.mk7-account-btn{
+  position:absolute;
+  top:50%;
+  right: 72px; /* قبل زر الموبايل */
+  transform: translateY(-50%);
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.22);
+
+  /* شفاف بالكامل */
+  background: transparent;
+  color:#fff;
+  cursor:pointer;
+  z-index: 6;
+  transition: .2s ease;
+}
+
+.mk7-account-btn:hover{
+  border-color: rgba(255,26,26,0.70);
+  box-shadow: 0 0 0 4px rgba(255,26,26,0.16);
+  transform: translateY(-50%) translateY(-1px);
+}
+
+/* ACCOUNT MENU (dropdown) */
+.mk7-account-menu{
+  position:absolute;
+  top: 86px;
+  right: 22px;
+  width: 300px;
+  background: rgba(10,10,12,0.90);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+  overflow:hidden;
+  display:none;
+  z-index: 9999;
+}
+.mk7-account-menu.show{ display:block; animation: mk7Pop .18s ease; }
+
+@keyframes mk7Pop{
+  from{ transform: translateY(-6px); opacity: 0; }
+  to{ transform: translateY(0); opacity: 1; }
+}
+
+.mk7-account-top{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.mk7-avatar{
+  width:42px;height:42px;
+  border-radius: 14px;
+  display:grid;place-items:center;
+  background: rgba(255,26,26,0.12);
+  border: 1px solid rgba(255,26,26,0.25);
+}
+.mk7-meta .name{ font-weight:600; letter-spacing:.4px; }
+.mk7-meta .phone{ font-size: 13px; opacity:.75; }
+
+.mk7-ac-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding: 12px 14px;
+  background: transparent;
+  border:none;
+  color:#fff;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.15s;
+  font-size: 15px;
+}
+.mk7-ac-link:hover{
+  background: rgba(255,255,255,0.06);
+}
+.mk7-ac-link.danger{
+  color:#ffd0d0;
+}
+.mk7-ac-link.danger:hover{
+  background: rgba(255,26,26,0.12);
+}
+
+/* ================= MOBILE OVERLAY MENU ================= */
+.mobile-menu{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items:center;
+  justify-content:center;
+
+  /* blur dark overlay */
+  background: rgba(0,0,0,0.55);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events:none;
+  transition: .25s ease;
+  z-index: 9998;
+}
+
+/* ================= MOBILE OVERLAY MENU (FIXED FULLSCREEN) ================= */
+
+/* لما المنيو تفتح: بلور خفيف للصفحة كلها (Fallback لو backdrop-filter مش شغال) */
+body.mk7-menu-open > *:not(.navbar){
+  filter: blur(10px);
+  transition: filter .25s ease;
+}
+
+/* overlay itself */
+#mobileMenu.mobile-menu{
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100svh !important; /* أفضل للموبايل */
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  background: rgba(0,0,0,0.72) !important; /* غامق */
+  backdrop-filter: blur(18px) !important;  /* blur */
+  -webkit-backdrop-filter: blur(18px) !important;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s ease;
+  z-index: 9998;
+}
+
+/* open state */
+#mobileMenu.mobile-menu.open{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* panel inside overlay (ممكن تعمل scroll لو القائمة أطول من الشاشة) */
+#mobileMenu .mobile-panel{
+  width: min(560px, 92vw);
+  max-height: calc(100svh - 140px);
+  overflow: auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+
+  padding: 10px 6px;
+}
+
+/* links look like buttons */
+#mobileMenu .mobile-panel a{
+  width: 100%;
+  text-align: center;
+
+  font-size: clamp(20px, 5.5vw, 28px);
+  letter-spacing: 2px;
+
+  padding: 14px 12px;
+  border-radius: 16px;
+
+  color: #fff;
+  text-decoration: none;
+
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+
+  transform: translateY(8px);
+  opacity: 0;
+  transition: transform .22s ease, opacity .22s ease,
+              background .22s ease, border-color .22s ease, color .22s ease;
+}
+
+/* animate in when open */
+#mobileMenu.open .mobile-panel a{
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* hover */
+#mobileMenu .mobile-panel a:hover{
+  background: rgba(255,26,26,0.10);
+  border-color: rgba(255,26,26,0.28);
+  color: #ff1a1a;
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* tap */
+#mobileMenu .mobile-panel a:active{
+  transform: scale(0.98);
+}
+
+/* mobile logout link style (لو هو <a>) */
+#mobileMenu .mobile-panel #mobileLogout{
+  border-color: rgba(255,26,26,0.22);
+  background: rgba(255,26,26,0.06);
+}
+
+
+@media (max-width: 900px){
+  /* اخفي لينكات الديسكتوب */
+  .navbar nav ul{ display:none; }
+
+  /* اظهر زر الموبايل */
+  .menu-btn{ display:block; }
+
+  /* خلي الحساب يمين بس متناسق مع زر الموبايل */
+  .mk7-account-btn{ right: 70px; }
+}
+
+/* على الشاشات الصغيرة جداً */
+@media (max-width: 420px){
+  .navbar{ padding: 0 16px; }
+  .mk7-account-btn{ right: 64px; }
+  .menu-btn{ right: 16px; }
+  .mk7-account-menu{ right: 16px; width: calc(100% - 32px); }
+}
+/* Navbar show/hide (transparent always) */
+.navbar{
+  transition: transform .35s ease, opacity .35s ease;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.navbar.hide{
+  transform: translateY(-110%);
+  opacity: 0;
+}
+/* force navbar to stay fully transparent always */
+.navbar{
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: none !important;
+}
+
+/* optional: لو عندك shadow قديم */
+.navbar{
+  box-shadow: none !important;
+}
+/* Hide navbar while intro is visible */
+.navbar.intro-hide{
+  transform: translateY(-110%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ✅ FIX: Gallery page logo on the left فقط */
+.page-gallery .navbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.page-gallery .navbar .logo{
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  transform: none !important;
+
+  margin: 0 !important;
+  margin-inline-end: auto !important; /* يدفع الباقي يمين */
+}
+
+/* لو الـ nav واخد مساحة غلط */
+.page-gallery .navbar nav{
+  margin-inline-start: auto;
+}

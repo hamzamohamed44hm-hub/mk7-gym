@@ -1,0 +1,449 @@
+img {
+  max-width: 100%;
+  height: auto;
+}
+* {
+  box-sizing: border-box;
+}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+/* ======================================================
+   1️⃣ CSS RESET + VARIABLES
+====================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #0b0b0b;
+    color: #eaeaea;
+    overflow-x: hidden;
+}
+
+/* ================= VARIABLES ================= */
+:root {
+    --bg-main: #0b0b0b;
+    --bg-dark: #050505;
+    --bg-card: #111;
+    --red-main: #e10600;
+    --red-glow: rgba(225, 6, 0, 0.6);
+    --text-main: #f5f5f5;
+    --text-muted: #aaa;
+    --border-soft: rgba(255,255,255,0.08);
+    --shadow-soft: 0 10px 40px rgba(0,0,0,0.6);
+    --radius: 18px;
+    --transition: 0.4s ease;
+}
+
+/* ======================================================
+   2️⃣ TYPOGRAPHY (Luxury)
+====================================================== */
+h1, h2, h3 {
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+p {
+    color: var(--text-muted);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+
+/* ======================================================
+   4️⃣ HERO SECTION (Entry + Blur + Scale)
+====================================================== */
+.contact-hero {
+    height: 100vh;
+    background: linear-gradient(180deg, #000, #0b0b0b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding-top: 75px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(225,6,0,0.15), transparent 70%);
+}
+
+.hero-content {
+    position: relative;
+    animation: heroIn 1.2s ease forwards;
+}
+
+.hero-content h1 {
+    font-size: 64px;
+    margin-bottom: 15px;
+    color: #fff;
+    text-shadow: 0 0 25px var(--red-glow);
+}
+
+.hero-content p {
+    font-size: 18px;
+}
+
+@keyframes heroIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+/* ======================================================
+   5️⃣ CONTACT INFO CARDS (3D Hover)
+====================================================== */
+.contact-info {
+    padding: 120px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 40px;
+    perspective: 1200px;
+}
+
+.info-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 45px 35px;
+    text-align: center;
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    transform-style: preserve-3d;
+}
+
+.info-card:hover {
+    transform: rotateY(8deg) rotateX(6deg) scale(1.05);
+    box-shadow: 0 0 50px var(--red-glow);
+}
+
+.info-card .icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    margin-bottom: 10px;
+}
+
+/* ================= CONTACT FORM (UPGRADED) ================= */
+.contact-form-section {
+    background: radial-gradient(circle at top, rgba(225,6,0,0.08), transparent 60%), #050505;
+    padding: 140px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 650px;
+    background: linear-gradient(180deg, #111, #0a0a0a);
+    padding: 70px 60px;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    animation: formEntry 1s ease forwards;
+}
+
+@keyframes formEntry {
+    from {
+        opacity: 0;
+        transform: translateY(60px) scale(0.95);
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.form-box h2 {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px var(--red-glow);
+}
+
+.input-group {
+    margin-bottom: 35px;
+}
+
+.input-group label {
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+    color: #ccc;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 16px 18px;
+    font-size: 15px;
+    color: #fff;
+    border-radius: 14px;
+    transition: 0.35s ease;
+}
+
+.input-group textarea {
+    resize: none;
+    min-height: 140px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--red-main);
+    box-shadow: 
+        0 0 20px var(--red-glow),
+        inset 0 0 10px rgba(225,6,0,0.2);
+    background: rgba(255,255,255,0.06);
+}
+
+/* SEND BUTTON */
+.form-box button {
+    width: 100%;
+    padding: 18px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #e10600, #ff2e2e);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 0 30px var(--red-glow);
+}
+
+.form-box button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 50px var(--red-glow);
+}
+
+/* ======================================================
+   6️⃣ GLOW SYSTEM
+====================================================== */
+.info-card:hover h3,
+.info-card:hover a {
+    color: #fff;
+    text-shadow: 0 0 15px var(--red-glow);
+}
+
+/* ======================================================
+   7️⃣ FORM (Focus Animations)
+====================================================== */
+.contact-form-section {
+    background: var(--bg-dark);
+    padding: 120px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 600px;
+    background: var(--bg-card);
+    padding: 60px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-soft);
+    box-shadow: var(--shadow-soft);
+}
+
+.input-group {
+    margin-bottom: 30px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border-soft);
+    padding: 15px;
+    color: #fff;
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--red-main);
+    box-shadow: 0 0 15px var(--red-glow);
+}
+
+/* ================= MAP (PRO VERSION) ================= */
+.map-section {
+    padding: 150px 60px;
+    background: linear-gradient(180deg, #0b0b0b, #050505);
+    text-align: center;
+}
+
+.map-section h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.map-section p {
+    max-width: 600px;
+    margin: auto;
+}
+
+.map-box {
+    margin-top: 60px;
+    border-radius: 25px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.1);
+    transform: perspective(1200px) rotateX(0deg);
+    transition: 0.6s ease;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.9);
+}
+
+.map-box:hover {
+    transform: perspective(1200px) rotateX(6deg) scale(1.04);
+    box-shadow: 
+        0 0 60px var(--red-glow),
+        0 40px 100px rgba(0,0,0,1);
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 480px;
+    filter: grayscale(100%) contrast(1.1);
+    transition: 0.5s ease;
+}
+
+.map-box:hover iframe {
+    filter: grayscale(0%) contrast(1.2);
+}
+
+/* ================= CTA (SALES KILLER) ================= */
+.contact-cta {
+    padding: 160px 20px;
+    background: radial-gradient(circle at center, rgba(225,6,0,0.15), #000 65%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('../assets/noise.png');
+    opacity: 0.05;
+}
+
+.contact-cta h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 30px var(--red-glow);
+}
+
+.contact-cta p {
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.cta-btn {
+    display: inline-block;
+    padding: 20px 65px;
+    border-radius: 60px;
+    background: linear-gradient(135deg, #ff1a1a, #b30000);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.5s ease;
+    box-shadow: 
+        0 0 40px var(--red-glow),
+        inset 0 0 10px rgba(255,255,255,0.2);
+}
+
+.cta-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 
+        0 0 70px var(--red-glow),
+        0 0 120px rgba(225,6,0,0.8);
+}
+
+/* ======================================================
+   1️⃣1️⃣ RESPONSIVE
+====================================================== */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 40px;
+    }
+    .navbar {
+        padding: 0 25px;
+    }
+}
+
+/* ======================================================
+   1️⃣2️⃣ DARK LUXURY FINISH
+====================================================== */
+footer {
+    background: #000;
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid var(--border-soft);
+}
+/* ================= RESPONSIVE CONTACT INFO ================= */
+@media (max-width: 768px) {
+    .contact-info {
+        padding: 60px 20px; /* تقليل الحشو على الموبايل */
+        display: flex;
+        flex-direction: column; /* العناصر فوق بعض */
+        align-items: center; /* توسيط العناصر */
+        gap: 30px; /* مسافة بين العناصر */
+    }
+
+    .info-card {
+        width: 100%;
+        max-width: 350px; /* يحدد أقصى عرض لكل كارت */
+    }
+
+    .info-card h3,
+    .info-card p,
+    .info-card a {
+        text-align: center; /* نصوص الكارت في الوسط */
+    }
+
+    .social-links {
+        display: flex;
+        flex-direction: column; /* ترتيب روابط السوشيال فوق بعض */
+        align-items: center;
+        gap: 10px;
+    }
+}

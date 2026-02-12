@@ -1,0 +1,274 @@
+/* ====================================================== */
+/* 1️⃣ RESET + VARIABLES                                  */
+/* ====================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-card: #1c1c1c;
+    --red-main: #e10600;
+    --red-glow: rgba(225,6,0,0.7);
+    --text-main: #fff;
+    --text-muted: #aaa;
+    --radius: 20px;
+    --transition: 0.4s ease;
+}
+
+/* ====================================================== */
+/* 2️⃣ BODY + BACKGROUND                                   */
+/* ====================================================== */
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #0b0b0b, #1a1a1a);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* تأثيرات زخرفية في الخلفية */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top left, rgba(225,6,0,0.05), transparent 70%);
+    z-index: -2;
+}
+body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at bottom right, rgba(225,6,0,0.05), transparent 70%);
+    z-index: -1;
+}
+
+/* ====================================================== */
+/* 3️⃣ LOGIN WRAPPER                                       */
+/* ====================================================== */
+.login-wrapper {
+    position: relative;
+    background: var(--bg-card);
+    padding: 50px 35px;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 0 60px var(--red-glow);
+    text-align: center;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* ====================================================== */
+/* 4️⃣ LOGO                                               */
+/* ====================================================== */
+.logo img {
+    width: 130px;
+    margin-bottom: 25px;
+    filter: drop-shadow(0 0 25px var(--red-glow));
+    transition: 0.5s ease;
+}
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+/* ====================================================== */
+/* 5️⃣ TITLE + DESCRIPTION                                */
+/* ====================================================== */
+.login-wrapper h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: var(--red-main);
+    text-shadow: 0 0 20px var(--red-glow);
+}
+
+.login-wrapper p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* ====================================================== */
+/* 6️⃣ TAB SELECTOR                                       */
+/* ====================================================== */
+.tab-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab-btn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: 1px solid #444;
+    background: transparent;
+    color: #ccc;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.tab-btn.active {
+    background: var(--red-main);
+    color: #fff;
+    box-shadow: 0 0 25px var(--red-glow);
+}
+
+/* ====================================================== */
+/* 7️⃣ FORMS                                              */
+/* ====================================================== */
+.forms {
+    position: relative;
+}
+
+.form-box {
+    background: #111;
+    padding: 35px 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 0 35px rgba(0,0,0,0.7);
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    transition: var(--transition);
+}
+
+.form-box.active {
+    display: flex;
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    color: var(--red-main);
+    text-shadow: 0 0 20px var(--red-glow);
+}
+
+/* INPUTS */
+.form-box label {
+    text-align: right;
+    font-size: 13px;
+    color: #ccc;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #333;
+    background: #000;
+    color: #fff;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.form-box input:focus {
+    border-color: var(--red-main);
+    box-shadow: 0 0 15px var(--red-glow);
+    outline: none;
+}
+
+/* BUTTONS */
+.form-box button {
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: var(--red-main);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 25px var(--red-glow);
+    transition: var(--transition);
+    margin-top: 10px;
+}
+
+.form-box button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 45px var(--red-glow);
+}
+
+/* ====================================================== */
+/* 8️⃣ SWITCH LINK                                        */
+/* ====================================================== */
+.switch-text {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 10px;
+}
+
+.switch-text .switch-link {
+    color: var(--red-main);
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* ====================================================== */
+/* 9️⃣ DECORATIONS                                       */
+/* ====================================================== */
+.decorations .circle,
+.decorations .square,
+.decorations .line {
+    position: absolute;
+    opacity: 0.08;
+    z-index: -1;
+    transition: transform 0.5s ease;
+}
+
+.circle {
+    border-radius: 50%;
+    background: var(--red-main);
+}
+.circle1 { width: 160px; height: 160px; top: -40px; left: -30px; }
+.circle2 { width: 100px; height: 100px; bottom: 50px; right: -20px; }
+.circle3 { width: 180px; height: 180px; top: 200px; right: -100px; }
+
+.square {
+    background: var(--red-main);
+}
+.square1 { width: 60px; height: 60px; top: 80px; left: -20px; }
+.square2 { width: 50px; height: 50px; bottom: 120px; right: 40px; }
+.square3 { width: 90px; height: 90px; top: 250px; left: 150px; }
+
+.line {
+    width: 2px;
+    height: 100px;
+    background: var(--red-main);
+}
+.line1 { top: 30px; left: 50%; }
+.line2 { bottom: 60px; left: 10%; }
+.line3 { top: 150px; right: 20%; }
+
+/* ====================================================== */
+/* 10️⃣ FOOTER                                           */
+/* ====================================================== */
+.login-footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #777;
+}
+
+/* ====================================================== */
+/* 11️⃣ RESPONSIVE                                     */
+/* ====================================================== */
+@media (max-width: 768px) {
+    .login-wrapper {
+        width: 90%;
+        padding: 35px 20px;
+    }
+
+    .tab-selector {
+        flex-direction: column;
+        gap: 12px;
+    }
+}

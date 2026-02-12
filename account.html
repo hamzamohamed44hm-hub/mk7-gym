@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>حسابي | MK7 GYM</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="css/account.css">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header>
+    <h1>🏋️‍♂️ حسابي – MK7 GYM</h1>
+    <p>إدارة بياناتك واشتراكك</p>
+    <hr />
+  </header>
+
+  <!-- ================= SECURITY NOTICE ================= -->
+  <section>
+    <strong>🔒 ملاحظة أمنية:</strong>
+    <p>
+      هذه الصفحة محمية. إذا لم تكن مسجل دخول سيتم تحويلك تلقائيًا.
+    </p>
+  </section>
+
+  <hr />
+
+  <!-- ================= USER INFO ================= -->
+  <section>
+    <h2>👤 بيانات المستخدم</h2>
+
+    <p><strong>الاسم:</strong> <span id="userName">—</span></p>
+    <p><strong>رقم الهاتف:</strong> <span id="userPhone">—</span></p>
+    <p><strong>البريد الإلكتروني:</strong> <span id="userEmail">—</span></p>
+    <p><strong>تاريخ التسجيل:</strong> <span id="userCreated">—</span></p>
+  </section>
+
+  <hr />
+<section>
+  <h2>🎁 اليوم المجاني (Free Trial)</h2>
+
+  <p><strong>الحالة:</strong> <span id="trialStatus">—</span></p>
+  <p><strong>التاريخ المختار:</strong> <span id="trialDate">—</span></p>
+</section>
+  <!-- ================= SUBSCRIPTION STATUS ================= -->
+  <section>
+    <h2>💳 حالة الاشتراك</h2>
+
+    <p><strong>الحالة:</strong> <span id="subStatus">—</span></p>
+    <p><strong>الخطة:</strong> <span id="subPlan">—</span></p>
+    <p><strong>المبلغ:</strong> <span id="subAmount">—</span></p>
+    <p><strong>طريقة الدفع:</strong> <span id="subMethod">—</span></p>
+    <p><strong>آخر تحديث:</strong> <span id="subUpdated">—</span></p>
+
+    <div id="subMessage">
+      <!-- رسالة إجبارية من الأدمن تظهر هنا -->
+    </div>
+  </section>
+
+  <hr />
+
+<!-- ================= ACTIONS ================= -->
+<section>
+  <h2>⚙️ الإجراءات</h2>
+
+  <ul>
+    <li>🔁 عند تحديث الاشتراك أو إتمام الدفع، سيتم تحديث بياناتك تلقائياً عند إعادة تحميل الصفحة.</li>
+
+    <li>💳 يمكنك متابعة حالة اشتراكك الحالية مباشرة من هذه الصفحة بعد أي تحديث.</li>
+
+    <li>📢 عند قبول أو رفض الاشتراك، ستظهر رسالة رسمية من الإدارة داخل حسابك فوراً.</li>
+
+    <li>⏳ إذا لم يتم تحديث الحالة على الفور، يُرجى الانتظار قليلاً أو التواصل مع الإدارة.</li>
+
+    <li>📞 لأي استفسار أو مشكلة، فريق MK7 جاهز لمساعدتك في أي وقت.</li>
+  </ul>
+</section>
+
+  <div class="account-actions">
+    <a href="plans.html" class="account-btn primary">
+      💪 عرض خطط الاشتراك
+    </a>
+
+    <a href="contacts.html" class="account-btn secondary">
+      📞 تواصل مع الإدارة
+    </a>
+  </div>
+</section>
+
+<hr />
+
+<!-- ================= LOGOUT ================= -->
+<section>
+  <button id="logoutBtn">🚪 تسجيل الخروج</button>
+</section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <hr />
+    <p>© MK7 GYM – جميع الحقوق محفوظة</p>
+  </footer>
+<script src="js/account.js"></script>
+</body>
+</html>

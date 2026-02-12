@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MK7 GYM | إنشاء حساب</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/mk7-login.css" />
+  <style>
+    .otpBox{ display:none; }
+    .split{ display:grid; grid-template-columns: 1fr; gap:12px; }
+    .btn.secondary{
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: none;
+      font-weight: 700;
+    }
+    .btn.secondary:hover{ filter:none; border-color: rgba(255,42,42,.35); }
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="overlay" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card" role="region" aria-label="إنشاء حساب">
+      <header class="card__header">
+        <img class="logo" src="/assets/logo.png.png" alt="MK7 Gym Logo" onerror="this.style.display='none'">
+        <div class="brand">
+          <h1>MK7 <span>GYM</span></h1>
+          <p class="tagline">ابدأ صح… وسيب النتيجة تتكلم 💪</p>
+        </div>
+      </header>
+
+      <div class="heroText">
+        <h2>إنشاء حساب جديد</h2>
+        <p>هنبعتلك كود على الموبايل للتأكيد… <span>أمان أعلى</span></p>
+      </div>
+
+      <form id="regForm" class="form" autocomplete="on">
+        <label class="field">
+          <span class="field__label">الاسم بالكامل</span>
+          <div class="field__control">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.4 0-8 2.1-8 4.7V21h16v-2.3C20 16.1 16.4 14 12 14Z"/></svg>
+            </span>
+            <input id="name" name="name" required placeholder="مثال: Ahmed Ali" />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">رقم الهاتف (ضروري)</span>
+          <div class="field__control">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1C10.3 22 2 13.7 2 3a1 1 0 0 1 1-1h3.8a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.24 1Z"/></svg>
+            </span>
+            <input id="phone" name="phone" required placeholder="01123456789 أو +201123456789" inputmode="tel" />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">البريد الإلكترونيي</span>
+          <div class="field__control">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 6H4a2 2 0 0 0-2 2v.1l10 6.2 10-6.2V8a2 2 0 0 0-2-2Zm0 4.3-8 5a2 2 0 0 1-2 0l-8-5V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-7.7Z"/></svg>
+            </span>
+            <input id="email" name="email" type="email" placeholder="example@email.com" />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">كلمة المرور</span>
+          <div class="field__control">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm3 8H9V6a3 3 0 0 1 6 0v3Z"/></svg>
+            </span>
+            <input id="password" name="password" type="password" required minlength="6" placeholder="••••••••" />
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="field__label">كود الجيم (اختياري)</span>
+          <div class="field__control">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/><path d="M5 9H3v6h2v2h2V7H5v2Zm16 0V7h-2v10h2v-2h2V9h-2Z"/></svg>
+            </span>
+            <input id="gym_code" name="gym_code" placeholder="MK7-2026" />
+          </div>
+        </label>
+
+        <div id="msg" class="msg" role="alert" aria-live="polite"></div>
+
+        <button class="btn secondary" type="button" id="btnSendOtp">
+          إرسال كود التحقق
+          <span class="btn__glow" aria-hidden="true"></span>
+        </button>
+
+        <div class="otpBox" id="otpBox">
+          <label class="field">
+            <span class="field__label">أدخل الكود اللي جالك</span>
+            <div class="field__control">
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm0 14a2 2 0 1 1 2-2 2 2 0 0 1-2 2Z"/></svg>
+              </span>
+              <input id="code" name="code" inputmode="numeric" placeholder="123456" maxlength="6" />
+            </div>
+          </label>
+
+          <button class="btn" type="submit" id="btnCreate">
+            تأكيد وإنشاء الحساب
+            <span class="btn__glow" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <p class="hint">
+          عندك حساب؟ <a class="link" href="/login.html">سجّل دخول</a>
+        </p>
+      </form>
+    </section>
+
+    <footer class="footer">© MK7 GYM</footer>
+  </main>
+
+  <script src="/js/register.js"></script>
+</body>
+</html>
